@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111"><meta name="description" content="حاسبة التاجر SHYAKTAK">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>SHYAKTAK | حاسبة التاجر</title>
+<style>
+:root{color-scheme:dark;--bg:#0c0c0c;--panel:#171717;--panel2:#202020;--gold:#d6b45c;--muted:#aaa;--line:#333;--green:#75d39a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#171717,#080808 55%);color:#f7f4eb;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+main{width:min(100%,520px);margin:auto;padding:24px 16px 36px}header{text-align:center;padding:12px 0 22px}
+.logo{width:62px;height:62px;border:1px solid var(--gold);border-radius:18px;display:grid;place-items:center;margin:0 auto 12px;color:var(--gold);font-weight:900;font-size:21px}
+h1{font-size:24px;margin:0;color:var(--gold)}header p{color:var(--muted);margin:7px 0 0;font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 12px 35px #0005}
+.section-title{font-size:15px;font-weight:750;margin:0 0 15px;color:var(--gold)}.field{margin:0 0 14px}.field:last-child{margin-bottom:0}
+label{display:block;font-size:13px;color:#ddd;margin:0 0 7px}input{width:100%;background:#0e0e0e;border:1px solid #393939;border-radius:12px;padding:14px;color:#fff;font-size:17px;outline:none;direction:ltr;text-align:right}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 2px #d6b45c22}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.metric{background:var(--panel2);border-radius:13px;padding:13px;min-width:0}.metric span{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}.metric strong{font-size:17px;direction:ltr;display:block;overflow-wrap:anywhere}
+.price{border:1px solid #6c592b;background:linear-gradient(135deg,#292315,#17140d);margin-top:12px}.price strong{font-size:24px;color:var(--gold)}
+.profit{border:1px solid #315e43;background:#102016;margin-top:12px}.profit strong{font-size:25px;color:var(--green)}
+.actions{display:flex;gap:10px;margin-top:16px}button{flex:1;border:0;border-radius:12px;padding:13px 10px;font-size:14px;font-weight:750;cursor:pointer}
+.primary{background:var(--gold);color:#17130a}.secondary{background:#303030;color:#eee;border:1px solid #444}
+.note{font-size:11px;color:#999;line-height:1.7;margin:12px 2px 0}.foot{text-align:center;color:#777;font-size:11px;padding:8px}
+@media(max-width:360px){.grid{grid-template-columns:1fr}.card{padding:15px}}
+</style></head><body><main>
+<header><div class="logo">S</div><h1>SHYAKTAK</h1><p>حاسبة التاجر</p></header>
+<section class="card"><h2 class="section-title">بيانات البضاعة</h2>
+<div class="field"><label for="purchase">1. إجمالي سعر شراء جميع القطع (جنيه)</label><input id="purchase" type="number" min="0" step="0.01" inputmode="decimal" placeholder="مثال: 6000"></div>
+<div class="field"><label for="ads">2. إجمالي تكلفة الإعلانات (جنيه)</label><input id="ads" type="number" min="0" step="0.01" inputmode="decimal" placeholder="مثال: 1500"></div>
+<div class="grid"><div class="field"><label for="rate">3. نسبة الربح (%)</label><input id="rate" type="number" min="0" step="0.1" inputmode="decimal" value="30"></div>
+<div class="field"><label for="count">4. عدد القطع</label><input id="count" type="number" min="0" step="1" inputmode="numeric" placeholder="مثال: 40"></div></div>
+<div class="actions"><button class="primary" id="reset">حساب جديد / تصفير</button><button class="secondary" id="share">مشاركة النتائج</button></div></section>
+<section class="card"><h2 class="section-title">تفاصيل التكلفة</h2><div class="grid">
+<div class="metric"><span>إجمالي شراء البضاعة</span><strong id="outPurchase">0.00 ج</strong></div><div class="metric"><span>تكلفة الإعلانات</span><strong id="outAds">0.00 ج</strong></div>
+<div class="metric"><span>إجمالي التكلفة</span><strong id="outTotalCost">0.00 ج</strong></div><div class="metric"><span>تكلفة القطعة الواحدة</span><strong id="outUnitCost">0.00 ج</strong></div></div></section>
+<section class="card"><h2 class="section-title">نتائج البيع</h2><div class="grid">
+<div class="metric"><span>الربح في القطعة</span><strong id="outUnitProfit">0.00 ج</strong></div><div class="metric"><span>إجمالي المبيعات</span><strong id="outSales">0.00 ج</strong></div></div>
+<div class="metric price"><span>سعر بيع القطعة المقترح</span><strong id="outPrice">0.00 جنيه</strong></div>
+<div class="metric profit"><span>صافي الربح عند بيع كل القطع</span><strong id="outNet">0.00 جنيه</strong></div>
+<p class="note">الحساب: (إجمالي شراء البضاعة + الإعلانات) ÷ عدد القطع، ثم إضافة نسبة الربح على تكلفة القطعة. لا تشمل النتائج الشحن أو التغليف أو المرتجعات أو أي مصاريف أخرى.</p></section>
+<div class="foot">SHYAKTAK • Trader Calculator</div></main>
+<script>
+const ids=['purchase','ads','rate','count'],el=id=>document.getElementById(id),val=id=>Math.max(0,Number(el(id).value)||0),fmt=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ج';
+function calculate(){const p=val('purchase'),a=val('ads'),r=val('rate'),q=Math.floor(val('count')),total=p+a,unit=q?total/q:0,up=unit*r/100,price=unit+up,sales=price*q,net=sales-total;
+el('outPurchase').textContent=fmt(p);el('outAds').textContent=fmt(a);el('outTotalCost').textContent=fmt(total);el('outUnitCost').textContent=fmt(unit);el('outUnitProfit').textContent=fmt(up);el('outSales').textContent=fmt(sales);el('outPrice').textContent=fmt(price).replace(' ج',' جنيه');el('outNet').textContent=fmt(net).replace(' ج',' جنيه')}
+ids.forEach(id=>el(id).addEventListener('input',calculate));
+el('reset').addEventListener('click',()=>{el('purchase').value='';el('ads').value='';el('rate').value='30';el('count').value='';calculate();el('purchase').focus()});
+el('share').addEventListener('click',async()=>{const txt='SHYAKTAK - حاسبة التاجر\nإجمالي الشراء: '+el('outPurchase').textContent+'\nالإعلانات: '+el('outAds').textContent+'\nعدد القطع: '+Math.floor(val('count'))+'\nنسبة الربح: '+val('rate')+'%\nسعر بيع القطعة: '+el('outPrice').textContent+'\nصافي الربح المتوقع: '+el('outNet').textContent;
+if(navigator.share){try{await navigator.share({title:'نتائج حاسبة SHYAKTAK',text:txt})}catch(e){}}else if(navigator.clipboard){await navigator.clipboard.writeText(txt);el('share').textContent='تم نسخ النتائج';setTimeout(()=>el('share').textContent='مشاركة النتائج',1800)}});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));calculate();
+</script></body></html>
